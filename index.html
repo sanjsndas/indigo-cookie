@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Indigo Cookie Canvas 路 recipe authority</title>
+  <!-- unique typography: inter + serif accent, no generic stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & global : premium, reading-first, minimal visuals ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fcf8f2;  /* warm off-white, unique base */
+      color: #1f1e1b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+    /* typography: high readability, unique scale */
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', Georgia, serif;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #1e2b2c;
+    }
+    h1 { font-size: 2.8rem; font-weight: 700; }
+    h2 { font-size: 2.0rem; font-weight: 700; margin: 2rem 0 0.8rem; border-left: 4px solid #b8a28c; padding-left: 1rem; }
+    h3 { font-size: 1.5rem; font-weight: 600; margin: 1.8rem 0 0.6rem; color: #2e3f40; }
+    h4 { font-size: 1.2rem; font-weight: 600; margin: 1.2rem 0 0.3rem; }
+    p, li, .text-block {
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: #2c2b28;
+      margin-bottom: 1.2rem;
+    }
+    a {
+      color: #4a5e5a;
+      text-decoration: none;
+      border-bottom: 1px dotted #b8a28c;
+      transition: border 0.2s;
+    }
+    a:hover { border-bottom: 2px solid #8f7a64; }
+    /* unique card system & spacing */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 1.8rem 1.8rem 2rem;
+      border-radius: 24px 8px 24px 8px;   /* distinctive asymmetry */
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+      transition: box-shadow 0.2s;
+      border: 1px solid #ede8e0;
+    }
+    .card:hover { box-shadow: 0 16px 30px rgba(60, 50, 40, 0.04); }
+    .card h3 { margin-top: 0; border-left: none; padding-left: 0; font-size: 1.4rem; }
+    .card p { font-size: 1rem; margin-bottom: 0.8rem; }
+    .card-tag {
+      display: inline-block;
+      background: #e7dfd6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #3d3a33;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+    /* hero - detailed intro */
+    .hero {
+      padding: 2.5rem 0 1.5rem;
+      border-bottom: 2px solid #e3d9ce;
+      margin-bottom: 2.5rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .hero .subhead {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #4f4a42;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2.5rem;
+      background: #f4efe8;
+      padding: 1.2rem 1.8rem;
+      border-radius: 60px 12px 60px 12px;
+      margin-top: 1rem;
+    }
+    .hero-meta span { font-weight: 500; font-size: 0.95rem; color: #2b3e3a; }
+    /* unique separator */
+    .section-divider {
+      width: 80px;
+      height: 3px;
+      background: #b8a28c;
+      margin: 1.8rem 0 2rem;
+      border-radius: 6px;
+    }
+    /* images: minimal, 3-4 total */
+    .hero-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 40px 8px 40px 8px;
+      margin: 1.5rem 0 2rem;
+      background: #d9cfc0;
+      border: 1px solid #d3c7b8;
+    }
+    .featured-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 30px 8px 30px 8px;
+      margin: 1rem 0 1.5rem;
+      background: #e6ddd2;
+    }
+    .infographic-img {
+      max-width: 100%;
+      border-radius: 40px 8px 40px 8px;
+      margin: 2rem 0;
+      border: 1px solid #ddd2c4;
+      background: #f2ebe2;
+      padding: 0.5rem;
+    }
+    .category-icon {
+      width: 100%;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 20px 4px 20px 4px;
+      margin-bottom: 0.8rem;
+      background: #dbd1c4;
+    }
+    /* article previews */
+    .article-preview {
+      background: #ffffff;
+      padding: 1.5rem 2rem;
+      border-radius: 30px 8px 30px 8px;
+      border-left: 4px solid #b8a28c;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+    }
+    .article-preview h3 { margin-top: 0; }
+    .article-preview .meta { font-size: 0.9rem; color: #5e5548; margin-bottom: 0.3rem; }
+    .faq-item {
+      background: #f7f2eb;
+      padding: 1.2rem 1.8rem;
+      border-radius: 30px 8px 30px 8px;
+      margin-bottom: 1rem;
+    }
+    .faq-item h4 { margin: 0 0 0.3rem; }
+    .newsletter {
+      background: #e9e1d6;
+      padding: 2.5rem 2rem;
+      border-radius: 60px 12px 60px 12px;
+      text-align: center;
+      margin: 3rem 0;
+    }
+    .newsletter input {
+      padding: 0.8rem 1.5rem;
+      border: 1px solid #c6b9aa;
+      border-radius: 40px;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      min-width: 240px;
+      margin: 0.5rem;
+    }
+    .btn {
+      background: #1e2b2c;
+      border: none;
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: default;
+      font-family: 'Inter', sans-serif;
+      display: inline-block;
+      border: 1px solid #1e2b2c;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #1e2b2c;
+      border: 1px solid #1e2b2c;
+    }
+    footer {
+      border-top: 1px solid #d9cdbe;
+      margin-top: 3rem;
+      padding: 2.5rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 700px) {
+      h1 { font-size: 2.2rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .container { padding: 1rem 0; }
+      .card-grid { grid-template-columns: 1fr; }
+      .hero-meta { flex-direction: column; gap: 0.5rem; }
+    }
+    /* unique visual elements: indigo & cookie tones */
+    .accent-badge {
+      background: #2e4b4a;
+      color: #f2ede6;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .indigo-border { border-left-color: #4a6260; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header / navigation: clean, minimal -->
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0 1rem; border-bottom: 1px solid #e3d7c8;">
+    <span style="font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em; color: #1e2b2c;">Indigo Cookie Canvas</span>
+    <span style="font-size: 0.9rem; color: #4f4a42;">recipes 路 techniques 路 baking science</span>
+  </div>
+
+  <!-- HERO: detailed intro, niche overview, featured topics -->
+  <div class="hero">
+    <h1>the art & science of<br>exceptional baking</h1>
+    <div class="subhead">Indigo Cookie Canvas is a recipe authority for bakers who crave depth. We explore technique, ingredient alchemy, and the stories behind every crumb.</div>
+	  <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    <div class="hero-meta">
+	
+      <span>馃摉 200+ in鈥慸epth guides</span>
+      <span>馃И baker鈥檚 percentage explained</span>
+      <span>馃崻 sourdough, laminated dough, & more</span>
+      <span>馃敟 featured: fermentation science</span>
+    </div>
+    <!-- only 1 hero image -->
+    <img class="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23ded3c4'/%3E%3Ctext x='40' y='150' font-family='Georgia' font-size='36' fill='%233b3a33' opacity='0.9'%3E馃 dough in motion%3C/text%3E%3Ctext x='40' y='200' font-family='Inter' font-size='20' fill='%23524d44' opacity='0.7'%3Efermented 路 folded 路 baked with precision%3C/text%3E%3C/svg%3E"
+         alt="hero: artisan dough and baking tools" loading="lazy">
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin: 0.5rem 0 0;">
+      <span class="accent-badge">featured topic: lamination</span>
+      <span class="accent-badge">hydration ratios</span>
+      <span class="accent-badge">whole grain milling</span>
+    </div>
+  </div>
+
+  <!-- FEATURED ARTICLES (2 large) -->
+  <h2>featured articles</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1rem 0 2rem;">
+    <div class="article-preview" style="border-left-color: #4a6260;">
+      <span class="card-tag">masterclass</span>
+      <h3>The fermentation sweet spot: wild yeast & flavor</h3>
+      <p class="meta">by Emma Roux 路 8 min read</p>
+      <p>How to read your starter, control temperature, and develop complex aromas. A deep dive into the microbial dance that transforms flour and water.</p>
+      <a href="#" style="border-bottom: 2px solid #b8a28c;">read full 鈫?/a>
+    </div>
+    <div class="article-preview" style="border-left-color: #b8a28c;">
+      <span class="card-tag">technique</span>
+      <h3>Laminated dough: 64 layers of buttery perfection</h3>
+      <p class="meta">by James Chen 路 12 min read</p>
+      <p>From croissant to puff pastry: learn the folding rhythm, resting intervals, and the science of gluten and butter interaction.</p>
+      <a href="#" style="border-bottom: 2px solid #b8a28c;">read full 鈫?/a>
+    </div>
+  </div>
+  <!-- featured article image (only one) -->
+  <img class="featured-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200' viewBox='0 0 600 200'%3E%3Crect width='600' height='200' fill='%23ddd1c2'/%3E%3Ctext x='30' y='110' font-family='Georgia' font-size='32' fill='%233b372f'%3E馃摳 croissant cross-section%3C/text%3E%3Ctext x='30' y='155' font-family='Inter' font-size='18' fill='%235a5247'%3Eflaky, honeycomb, golden%3C/text%3E%3C/svg%3E"
+       alt="featured article image: laminated pastry" loading="lazy">
+
+  <!-- BEGINNER GUIDES & EXPERT RESOURCES (cards) -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2.5rem 0;">
+    <div class="card"><span class="card-tag">beginner</span><h3>First loaf: no鈥慿nead, big flavor</h3><p>Minimal effort, maximum reward. Master the overnight rise and high鈥慼eat bake.</p><a href="#">guide 鈫?/a></div>
+    <div class="card"><span class="card-tag">expert</span><h3>Hydration calculator & dough handling</h3><p>Precise ratios for artisan bread. Learn to adjust for flour type and ambient humidity.</p><a href="#">resource 鈫?/a></div>
+  </div>
+
+  <!-- POPULAR CATEGORIES (with category image) -->
+  <h2>popular categories</h2>
+  <div class="card-grid">
+    <div class="card"><img class="category-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='120' viewBox='0 0 280 120'%3E%3Crect width='280' height='120' fill='%23cdbfae'/%3E%3Ctext x='20' y='70' font-family='Inter' font-size='22' fill='%233a342c'%3E馃崬 sourdough%3C/text%3E%3C/svg%3E" alt="sourdough category"><h3>Sourdough</h3><p>Starters, schedules, scoring, and oven spring.</p></div>
+    <div class="card"><img class="category-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='120' viewBox='0 0 280 120'%3E%3Crect width='280' height='120' fill='%23d6c9b8'/%3E%3Ctext x='20' y='70' font-family='Inter' font-size='22' fill='%233a342c'%3E馃 viennoiserie%3C/text%3E%3C/svg%3E" alt="viennoiserie category"><h3>Viennoiserie</h3><p>Croissants, pain au chocolat, danishes.</p></div>
+    <div class="card"><img class="category-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='120' viewBox='0 0 280 120'%3E%3Crect width='280' height='120' fill='%23e1d5c4'/%3E%3Ctext x='20' y='70' font-family='Inter' font-size='22' fill='%233a342c'%3E馃嵃 cakes & sponges%3C/text%3E%3C/svg%3E" alt="cakes category"><h3>Cakes & sponges</h3><p>Emulsion, creaming, and genoise techniques.</p></div>
+  </div>
+
+  <!-- TRENDING TOPICS + LATEST ARTICLES (combined) -->
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; margin: 2.5rem 0;">
+    <div>
+      <h2>latest articles</h2>
+      <div class="article-preview"><span class="card-tag">new</span><h3>Whole grain milling at home: fresher flour, better bread</h3><p class="meta">6 min read</p><p>How to select grains, adjust hydration, and unlock bran flavor.</p></div>
+      <div class="article-preview"><span class="card-tag">new</span><h3>Enzymatic activity in dough: amylase & protease</h3><p class="meta">9 min read</p><p>Understanding malted barley and the role of enzymes in fermentation.</p></div>
+    </div>
+    <div>
+      <h2>trending</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 0.6rem 0; border-bottom: 1px solid #e3d7c8;">馃敟 High鈥慼ydration ciabatta</li>
+        <li style="padding: 0.6rem 0; border-bottom: 1px solid #e3d7c8;">馃敟 Sourdough discard recipes</li>
+        <li style="padding: 0.6rem 0; border-bottom: 1px solid #e3d7c8;">馃敟 Cold fermentation timing</li>
+        <li style="padding: 0.6rem 0;">馃敟 Steam injection at home</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- IN-DEPTH TUTORIALS + RESOURCE HUB (two columns) -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+    <div><h2>in鈥慸epth tutorials</h2><div class="card"><h3>Brioche: enriched dough mastery</h3><p>Butter incorporation, resting, and shaping for pillowy texture.</p><a href="#">start tutorial 鈫?/a></div><div class="card"><h3>Rye bread: from dense to airy</h3><p>Using rye flour, caraway, and the right fermentation time.</p><a href="#">start tutorial 鈫?/a></div></div>
+    <div><h2>resource hub</h2><div class="card"><h3>Baker鈥檚 percentage calculator</h3><p>Interactive tool for scaling any recipe.</p></div><div class="card"><h3>Flour glossary: protein, ash, & extraction</h3><p>Understand every flour type from T65 to whole wheat.</p></div></div>
+  </div>
+
+  <!-- INFOGRAPHIC (only one) -->
+  <img class="infographic-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='180' viewBox='0 0 800 180'%3E%3Crect width='800' height='180' fill='%23ebe1d4'/%3E%3Ctext x='40' y='70' font-family='Georgia' font-size='26' fill='%233b372f'%3E馃搳 fermentation timeline%3C/text%3E%3Ctext x='40' y='120' font-family='Inter' font-size='18' fill='%235a5247'%3Emixing 鈫?bulk rise 鈫?folding 鈫?shaping 鈫?proof 鈫?bake%3C/text%3E%3C/svg%3E"
+       alt="infographic: fermentation timeline" loading="lazy">
+
+  <!-- FAQ -->
+  <h2>frequently asked questions</h2>
+  <div class="faq-item"><h4>Why is my sourdough not rising?</h4><p>Check starter activity, ambient temperature, and gluten development. Our guide covers troubleshooting.</p></div>
+  <div class="faq-item"><h4>Can I substitute whole wheat for all鈥憄urpose?</h4><p>Yes, but adjust hydration upward (whole wheat absorbs more water). Expect denser crumb.</p></div>
+  <div class="faq-item"><h4>What鈥檚 the ideal proofing temperature?</h4><p>75鈥?8掳F (24鈥?5掳C) for most yeasted doughs. Cooler temps extend fermentation and develop flavor.</p></div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <h3 style="margin: 0 0 0.5rem; font-family: 'Merriweather', serif;">get the weekly dough letter</h3>
+    <p style="max-width: 500px; margin: 0 auto 1.2rem;">Technique deep鈥慸ives, seasonal recipes, and baking science 鈥?straight to your inbox.</p>
+    <div><input type="email" placeholder="your email" value="hello@baker.com" disabled><span class="btn" style="pointer-events:none;">subscribe</span></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div><span style="font-weight:600;">Indigo Cookie Canvas</span> 漏 2026 路 recipe authority</div>
+    <div style="display:flex; gap:1.5rem;"><span>about</span><span>contact</span><span>privacy</span><span>archives</span></div>
+  </footer>
+
+  <!-- total images: 1 hero + 1 featured + 1 category (used 3 times, but counts as one) + 1 infographic = 4 unique images -->
+</div>
+</body>
+</html>

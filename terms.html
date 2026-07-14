@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Indigo Cookie Canvas · cookies</title>
+  <!-- unique typography: inter + serif accent -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & global : premium, reading-first, minimal visuals ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fcf8f2;  /* warm off-white */
+      color: #1f1e1b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', Georgia, serif;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #1e2b2c;
+    }
+    h1 { font-size: 2.8rem; font-weight: 700; }
+    h2 { font-size: 2.0rem; font-weight: 700; margin: 2rem 0 0.8rem; border-left: 4px solid #b8a28c; padding-left: 1rem; }
+    h3 { font-size: 1.5rem; font-weight: 600; margin: 1.8rem 0 0.6rem; color: #2e3f40; }
+    h4 { font-size: 1.2rem; font-weight: 600; margin: 1.2rem 0 0.3rem; }
+    p, li, .text-block {
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: #2c2b28;
+      margin-bottom: 1.2rem;
+    }
+    a {
+      color: #4a5e5a;
+      text-decoration: none;
+      border-bottom: 1px dotted #b8a28c;
+      transition: border 0.2s;
+    }
+    a:hover { border-bottom: 2px solid #8f7a64; }
+    /* card system */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 1.8rem 1.8rem 2rem;
+      border-radius: 24px 8px 24px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+      transition: box-shadow 0.2s;
+      border: 1px solid #ede8e0;
+    }
+    .card:hover { box-shadow: 0 16px 30px rgba(60, 50, 40, 0.04); }
+    .card h3 { margin-top: 0; border-left: none; padding-left: 0; font-size: 1.4rem; }
+    .card p { font-size: 1rem; margin-bottom: 0.8rem; }
+    .card-tag {
+      display: inline-block;
+      background: #e7dfd6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #3d3a33;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+    .hero {
+      padding: 2.5rem 0 1.5rem;
+      border-bottom: 2px solid #e3d9ce;
+      margin-bottom: 2.5rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .hero .subhead {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #4f4a42;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2.5rem;
+      background: #f4efe8;
+      padding: 1.2rem 1.8rem;
+      border-radius: 60px 12px 60px 12px;
+      margin-top: 1rem;
+    }
+    .hero-meta span { font-weight: 500; font-size: 0.95rem; color: #2b3e3a; }
+    .section-divider {
+      width: 80px;
+      height: 3px;
+      background: #b8a28c;
+      margin: 1.8rem 0 2rem;
+      border-radius: 6px;
+    }
+    .hero-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 40px 8px 40px 8px;
+      margin: 1.5rem 0 2rem;
+      background: #d9cfc0;
+      border: 1px solid #d3c7b8;
+    }
+    .recipe-highlight {
+      background: #ffffff;
+      padding: 2rem 2.2rem;
+      border-radius: 40px 8px 40px 8px;
+      border: 1px solid #ede8e0;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+      margin: 2rem 0;
+    }
+    .recipe-highlight h3 { margin-top: 0; }
+    .btn {
+      background: #1e2b2c;
+      border: none;
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: default;
+      font-family: 'Inter', sans-serif;
+      display: inline-block;
+      border: 1px solid #1e2b2c;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #1e2b2c;
+      border: 1px solid #1e2b2c;
+    }
+    footer {
+      border-top: 1px solid #d9cdbe;
+      margin-top: 3rem;
+      padding: 2.5rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 700px) {
+      h1 { font-size: 2.2rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .container { padding: 1rem 0; }
+      .card-grid { grid-template-columns: 1fr; }
+      .hero-meta { flex-direction: column; gap: 0.5rem; }
+    }
+    .accent-badge {
+      background: #2e4b4a;
+      color: #f2ede6;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .indigo-border { border-left-color: #4a6260; }
+    .cookie-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      background: #f4efe8;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px 12px 60px 12px;
+      margin: 1rem 0;
+    }
+    .cookie-stats span { font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0 1rem; border-bottom: 1px solid #e3d7c8;">
+    <span style="font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em; color: #1e2b2c;">Indigo Cookie Canvas</span>
+    <span style="font-size: 0.9rem; color: #4f4a42;">recipes · techniques · baking science</span>
+  </div>
+   <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+
+  <!-- HERO: cookies page -->
+  <div class="hero">
+    <h1>the cookie collection</h1>
+    <div class="subhead">From timeless classics to modern twists — every recipe is tested, tasted, and told with care.</div>
+    <div class="hero-meta">
+      <span>🍪 12 signature recipes</span>
+      <span>⏱️ bake times included</span>
+      <span>🧈 butter · sugar · flour</span>
+    </div>
+    <!-- hero image: cookie showcase -->
+    <img class="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23ded3c4'/%3E%3Ctext x='40' y='120' font-family='Georgia' font-size='42' fill='%233b3a33' opacity='0.9'%3E🍪 batch &amp; balance%3C/text%3E%3Ctext x='40' y='180' font-family='Inter' font-size='24' fill='%23524d44' opacity='0.7'%3Eperfect texture, every time%3C/text%3E%3C/svg%3E"
+         alt="cookie collection banner" loading="lazy">
+  </div>
+
+  <!-- COOKIE GRID : featured recipes -->
+  <h2>featured recipes</h2>
+  <div class="card-grid">
+    <!-- card 1 -->
+    <div class="card">
+      <span class="card-tag">⭐ classic</span>
+      <h3>chocolate chip</h3>
+      <p>Golden edges, gooey center, and dark chocolate chunks. A benchmark recipe.</p>
+      <div style="display:flex; gap:1rem; font-size:0.9rem; color:#4f4a42;">
+        <span>⏱️ 22 min</span>
+        <span>🧈 180g butter</span>
+      </div>
+    </div>
+    <!-- card 2 -->
+    <div class="card">
+      <span class="card-tag">🌟 chewy</span>
+      <h3>oatmeal raisin</h3>
+      <p>Toasted oats, plump raisins, and a whisper of cinnamon — comfort in every bite.</p>
+      <div style="display:flex; gap:1rem; font-size:0.9rem; color:#4f4a42;">
+        <span>⏱️ 18 min</span>
+        <span>🌾 150g oats</span>
+      </div>
+    </div>
+    <!-- card 3 -->
+    <div class="card">
+      <span class="card-tag">🍋 bright</span>
+      <h3>lemon crinkle</h3>
+      <p>Zesty, soft, and dusted with powdered sugar. A sunny twist on sugar cookies.</p>
+      <div style="display:flex; gap:1rem; font-size:0.9rem; color:#4f4a42;">
+        <span>⏱️ 16 min</span>
+        <span>🍋 zest + juice</span>
+      </div>
+    </div>
+    <!-- card 4 -->
+    <div class="card">
+      <span class="card-tag">🌰 nutty</span>
+      <h3>brown butter pecan</h3>
+      <p>Nutty brown butter, toasted pecans, and a flaky sea salt finish.</p>
+      <div style="display:flex; gap:1rem; font-size:0.9rem; color:#4f4a42;">
+        <span>⏱️ 20 min</span>
+        <span>🧈 brown butter</span>
+      </div>
+    </div>
+    <!-- card 5 -->
+    <div class="card">
+      <span class="card-tag">🍫 double</span>
+      <h3>triple chocolate</h3>
+      <p>Dark, milk, and white chocolate — for the true chocolate lover.</p>
+      <div style="display:flex; gap:1rem; font-size:0.9rem; color:#4f4a42;">
+        <span>⏱️ 24 min</span>
+        <span>🍫 3 chocolates</span>
+      </div>
+    </div>
+    <!-- card 6 -->
+    <div class="card">
+      <span class="card-tag">🌿 herbal</span>
+      <h3>lavender shortbread</h3>
+      <p>Buttery, delicate, with culinary lavender and a touch of honey.</p>
+      <div style="display:flex; gap:1rem; font-size:0.9rem; color:#4f4a42;">
+        <span>⏱️ 15 min</span>
+        <span>🌸 lavender buds</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECIPE HIGHLIGHT: detailed cookie card -->
+  <div class="recipe-highlight">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+      <h3 style="margin:0;">📋 perfect chocolate chip</h3>
+      <span class="accent-badge">baker’s pick</span>
+    </div>
+    <div class="cookie-stats">
+      <span>🕒 prep: 15 min</span>
+      <span>🔥 bake: 10–12 min</span>
+      <span>🍪 yield: 24 cookies</span>
+      <span>⭐ difficulty: easy</span>
+    </div>
+    <p style="margin-top: 0.5rem;"><strong>Ingredients:</strong> 225g unsalted butter, 200g brown sugar, 100g granulated sugar, 2 eggs, 300g flour, 5g baking soda, 4g salt, 300g chocolate chips.</p>
+    <p><strong>Method:</strong> Cream butter and sugars until fluffy. Add eggs one at a time. Fold in dry ingredients, then chocolate chips. Chill dough for 1 hour. Scoop, bake at 190°C until golden.</p>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+      <span class="btn" style="pointer-events:none; opacity:0.8;">full recipe</span>
+      <span class="btn btn-outline" style="pointer-events:none;">save</span>
+      <span style="font-size:0.9rem; color:#4f4a42; align-self:center;">📌 tip: rest dough overnight for deeper flavor</span>
+    </div>
+  </div>
+
+  <!-- BAKING NOTES / extra content -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2.5rem 0;">
+    <div style="background: #f7f2eb; padding: 1.8rem 2rem; border-radius: 40px 8px 40px 8px;">
+      <h4 style="margin-top:0;">🧪 baker’s science</h4>
+      <p style="font-size:1rem;">Why chill dough? It solidifies butter, reducing spread and intensifying caramel notes. For chewy cookies, use more brown sugar; for crisp, use more white sugar.</p>
+    </div>
+    <div style="background: #f7f2eb; padding: 1.8rem 2rem; border-radius: 40px 8px 40px 8px;">
+      <h4 style="margin-top:0;">📦 storage guide</h4>
+      <p style="font-size:1rem;">Store baked cookies in an airtight container at room temperature for up to 5 days. For longer storage, freeze dough balls and bake directly from frozen.</p>
+    </div>
+  </div>
+
+  <!-- COMMUNITY / newsletter -->
+  <div style="background: #f4efe8; padding: 2rem 2.5rem; border-radius: 60px 12px 60px 12px; margin: 2.5rem 0;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+      <div>
+        <h3 style="margin:0; font-family:'Merriweather',serif;">📬 cookie club</h3>
+        <p style="margin:0.2rem 0 0; font-size:1rem;">Get a new recipe every week + baking tips.</p>
+      </div>
+      <span style="background: #2e4b4a; color: #f2ede6; padding: 0.5rem 2rem; border-radius: 60px; font-weight:500;">subscribe →</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div><span style="font-weight:600;">Indigo Cookie Canvas</span> © 2026 · recipe authority</div>
+    <div style="display:flex; gap:1.5rem;">
+      <a href="#">about</a>
+      <a href="#">contact</a>
+      <a href="#">privacy</a>
+      <a href="#">archives</a>
+    </div>
+  </footer>
+
+  <!-- total images: 1 hero (cookies) + 0 additional = 1 unique image on this page -->
+</div>
+</body>
+</html>

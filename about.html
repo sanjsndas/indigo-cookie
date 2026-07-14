@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>About — Indigo Cookie Canvas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fcf8f2;
+      color: #1f1e1b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', Georgia, serif;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #1e2b2c;
+    }
+    h1 { font-size: 2.8rem; font-weight: 700; }
+    h2 { font-size: 2.0rem; font-weight: 700; margin: 2rem 0 0.8rem; border-left: 4px solid #b8a28c; padding-left: 1rem; }
+    h3 { font-size: 1.5rem; font-weight: 600; margin: 1.8rem 0 0.6rem; color: #2e3f40; }
+    p, li {
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: #2c2b28;
+      margin-bottom: 1.2rem;
+    }
+    a {
+      color: #4a5e5a;
+      text-decoration: none;
+      border-bottom: 1px dotted #b8a28c;
+      transition: border 0.2s;
+    }
+    a:hover { border-bottom: 2px solid #8f7a64; }
+
+    .hero {
+      padding: 2rem 0 1.5rem;
+      border-bottom: 2px solid #e3d9ce;
+      margin-bottom: 2.5rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .hero .subhead {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #4f4a42;
+      max-width: 700px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 1.8rem 1.8rem 2rem;
+      border-radius: 24px 8px 24px 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+      border: 1px solid #ede8e0;
+      margin-bottom: 1.5rem;
+    }
+    .card h3 { margin-top: 0; border-left: none; padding-left: 0; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .team-card {
+      text-align: center;
+      background: #ffffff;
+      padding: 1.8rem 1.2rem;
+      border-radius: 24px 8px 24px 8px;
+      border: 1px solid #ede8e0;
+    }
+    .team-card .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #ddd1c2;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #4a3f36;
+    }
+    .team-card h4 { margin-bottom: 0.2rem; }
+    .team-card .role { font-size: 0.85rem; color: #6b6256; font-weight: 500; }
+
+    .accent-badge {
+      background: #2e4b4a;
+      color: #f2ede6;
+      padding: 0.1rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      display: inline-block;
+    }
+    .section-divider {
+      width: 80px;
+      height: 3px;
+      background: #b8a28c;
+      margin: 1.8rem 0 2rem;
+      border-radius: 6px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .stat-item {
+      text-align: center;
+      background: #f4efe8;
+      padding: 1.5rem 0.5rem;
+      border-radius: 20px 4px 20px 4px;
+    }
+    .stat-item .number {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1e2b2c;
+      font-family: 'Merriweather', serif;
+    }
+    .stat-item .label { font-size: 0.9rem; color: #5e5548; }
+
+    footer {
+      border-top: 1px solid #d9cdbe;
+      margin-top: 3rem;
+      padding: 2.5rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 2.2rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0 1rem; border-bottom: 1px solid #e3d7c8;">
+    <a href="index.html" style="border-bottom: none; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em; color: #1e2b2c;">Indigo Cookie Canvas</a>
+    <span style="font-size: 0.9rem; color: #4f4a42;">recipes · techniques · baking science</span>
+  </div>
+
+  <!-- navigation -->
+  <div style="display: flex; gap: 1.8rem; padding: 0.8rem 0 0.2rem; font-size: 0.95rem; flex-wrap: wrap;">
+    <a href="index.html" style="border-bottom: none;">Home</a>
+    <a href="about.html" style="border-bottom: 2px solid #b8a28c; font-weight: 500;">About</a>
+    <a href="contact.html" style="border-bottom: none;">Contact</a>
+    <a href="terms.html" style="border-bottom: none;">Terms Of Privacy</a>
+    <a href="privacy.html" style="border-bottom: none;">Privacy Policy</a>
+    <a href="cookies.html" style="border-bottom: none;">Cookies Policy</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>about indigo<br>cookie canvas</h1>
+    <div class="subhead">We believe baking is both art and science. Our mission is to demystify the craft, one recipe at a time.</div>
+  </div>
+
+  <!-- mission statement -->
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; margin: 1.5rem 0 2.5rem;">
+    <div>
+      <h2>our philosophy</h2>
+      <p>Indigo Cookie Canvas was born from a simple idea: that great baking is built on understanding, not just following instructions. We dig deep into the <strong>why</strong> behind every technique — from fermentation to lamination — so you can bake with confidence and creativity.</p>
+      <p>Whether you're a beginner shaping your first loaf or a seasoned baker fine-tuning hydration ratios, our resources are designed to meet you where you are and push you further.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin-top: 1rem;">
+        <span class="accent-badge">science-backed recipes</span>
+        <span class="accent-badge">community-driven</span>
+        <span class="accent-badge">never stop learning</span>
+      </div>
+    </div>
+    <div class="card" style="background: #f4efe8; border-color: #d9cdbe;">
+      <h3 style="margin-top: 0; font-size: 1.2rem;">quick facts</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #e3d7c8;">📍 Brooklyn, NY</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #e3d7c8;">📅 founded 2021</li>
+        <li style="padding: 0.5rem 0; border-bottom: 1px solid #e3d7c8;">🌾 200+ recipes tested</li>
+        <li style="padding: 0.5rem 0;">📖 15+ in-depth guides</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <div class="stat-grid">
+    <div class="stat-item"><div class="number">200+</div><div class="label">recipes & guides</div></div>
+    <div class="stat-item"><div class="number">98%</div><div class="label">reader success rate</div></div>
+    <div class="stat-item"><div class="number">47</div><div class="label">countries reached</div></div>
+    <div class="stat-item"><div class="number">5</div><div class="label">years of baking obsession</div></div>
+  </div>
+
+  <!-- team -->
+  <h2>meet the team</h2>
+  <p style="max-width: 700px;">We're a small crew of bakers, writers, and food scientists who geek out over gluten, butter, and the perfect oven spring.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">👩‍🍳</div>
+      <h4>Emma Roux</h4>
+      <div class="role">Head Baker & Founder</div>
+      <p style="font-size: 0.95rem; margin-top: 0.5rem;">Former pastry chef turned fermentation fanatic.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">🧑‍🔬</div>
+      <h4>James Chen</h4>
+      <div class="role">Recipe Developer</div>
+      <p style="font-size: 0.95rem; margin-top: 0.5rem;">Food scientist with a passion for laminated dough.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">📸</div>
+      <h4>Maya Patel</h4>
+      <div class="role">Photographer & Editor</div>
+      <p style="font-size: 0.95rem; margin-top: 0.5rem;">Captures the beauty of every crumb and crust.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">🌾</div>
+      <h4>Leo Torres</h4>
+      <div class="role">Milling & Grain Specialist</div>
+      <p style="font-size: 0.95rem; margin-top: 0.5rem;">From ancient grains to modern flour blends.</p>
+    </div>
+  </div>
+
+  <!-- what we offer -->
+  <h2>what we offer</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.8rem; margin: 1rem 0 2rem;">
+    <div class="card"><h3>📚 in-depth guides</h3><p>Step-by-step tutorials with science-backed explanations. No fluff, just actionable knowledge.</p></div>
+    <div class="card"><h3>🧪 recipe testing</h3><p>Every recipe is tested at least 5 times in our kitchen. We share what works — and what doesn't.</p></div>
+    <div class="card"><h3>🌍 community</h3><p>Join fellow bakers through our workshops, Q&As, and seasonal bake-alongs.</p></div>
+  </div>
+
+  <!-- values -->
+  <div style="background: #f7f2eb; padding: 2rem 2.5rem; border-radius: 40px 8px 40px 8px; margin: 2rem 0;">
+    <h2 style="border-left-color: #4a6260; margin-top: 0;">our values</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <div><strong>🌱 Quality ingredients</strong><br><span style="font-size: 0.95rem; color: #4a4238;">We champion local, seasonal, and thoughtfully sourced flours and fats.</span></div>
+      <div><strong>🔬 Precision & patience</strong><br><span style="font-size: 0.95rem; color: #4a4238;">Baking rewards attention to detail. We teach you to read your dough, not just the clock.</span></div>
+      <div><strong>🤝 Inclusivity</strong><br><span style="font-size: 0.95rem; color: #4a4238;">All skill levels, all dietary adaptations welcome. Baking is for everyone.</span></div>
+      <div><strong>📖 Storytelling</strong><br><span style="font-size: 0.95rem; color: #4a4238;">Every loaf has a history. We connect recipes to culture, tradition, and innovation.</span></div>
+    </div>
+  </div>
+
+  <!-- testimonials -->
+  <h2>from our community</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+    <div style="background: #ffffff; padding: 1.5rem 2rem; border-radius: 24px 8px 24px 8px; border: 1px solid #ede8e0;">
+      <p style="font-style: italic; font-size: 1rem;">"Indigo Cookie Canvas turned my sad, dense loaves into airy, beautiful boules. The fermentation guide alone changed everything."</p>
+      <p style="font-size: 0.85rem; color: #6b6256; margin-bottom: 0;">— Sarah K., home baker</p>
+    </div>
+    <div style="background: #ffffff; padding: 1.5rem 2rem; border-radius: 24px 8px 24px 8px; border: 1px solid #ede8e0;">
+      <p style="font-style: italic; font-size: 1rem;">"Finally, a baking resource that explains the science without being intimidating. I've made croissants I'm actually proud of."</p>
+      <p style="font-size: 0.85rem; color: #6b6256; margin-bottom: 0;">— Mark T., pastry enthusiast</p>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    <div><span style="font-weight:600;">Indigo Cookie Canvas</span> © 2026 · recipe authority</div>
+    <div style="display:flex; gap:1.5rem;">
+      <a href="about.html" style="border-bottom: none;">about</a>
+      <a href="contact.html" style="border-bottom: none;">contact</a>
+      <a href="privacy.html" style="border-bottom: none;">privacy</a>
+      <a href="index.html" style="border-bottom: none;">home</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
